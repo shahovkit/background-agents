@@ -83,7 +83,7 @@ export async function resolveSessionRepositories(
           return {
             input,
             ref: null,
-            reason: "not installed for the GitHub App",
+            reason: "not accessible for the configured SCM provider",
             errored: false,
           };
         }

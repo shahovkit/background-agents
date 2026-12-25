@@ -496,7 +496,7 @@ describe("automation create route", () => {
     it("does not write partial data when repository resolution fails", async () => {
       vi.mocked(resolveRepoOrError).mockImplementation(async (_env, owner, name) => {
         if (name === "api") {
-          throw new HttpError("Repository is not installed for the GitHub App", 404);
+          throw new HttpError("Repository is not accessible for the configured SCM provider", 404);
         }
         return {
           repoId: 12345,
@@ -518,7 +518,7 @@ describe("automation create route", () => {
 
       expect(res.status).toBe(404);
       await expect(res.json()).resolves.toEqual({
-        error: "Repository is not installed for the GitHub App",
+        error: "Repository is not accessible for the configured SCM provider",
       });
       expect(mockStore.bindAutomationInsert).not.toHaveBeenCalled();
       expect(mockStore.bindRepositoryInserts).not.toHaveBeenCalled();

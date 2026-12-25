@@ -484,7 +484,7 @@ export async function resolveInstalledRepo(
  *
  * Handles:
  * - Provider construction
- * - 404 when the repo is not installed
+ * - 404 when the repo is not accessible to the SCM provider
  * - Permanent configuration errors (surfaced as the original message)
  * - Transient / unexpected errors (generic 500)
  */
@@ -513,7 +513,7 @@ export async function resolveRepoOrError(
     throw new HttpError(isConfigError ? message : "Failed to resolve repository", 500);
   }
   if (!resolved) {
-    throw new HttpError("Repository is not installed for the GitHub App", 404);
+    throw new HttpError("Repository is not accessible for the configured SCM provider", 404);
   }
   return resolved;
 }
@@ -526,7 +526,7 @@ export class InstalledRepositoryResolver {
     private readonly logger: Logger
   ) {}
 
-  /** The repository's stable identity; throws an HttpError when it is not installed. */
+  /** The repository's stable identity; throws an HttpError when it is not accessible. */
   resolve(owner: string, name: string): Promise<RepositoryAccessResult> {
     return resolveRepoOrError(this.env, owner, name, this.ctx, this.logger);
   }

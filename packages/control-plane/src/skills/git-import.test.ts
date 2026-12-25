@@ -352,7 +352,7 @@ describe("fetchSkillImport", () => {
     [
       "an inaccessible repository",
       () => fakeProvider({}, { accessible: false }),
-      /not accessible to this installation/,
+      /not accessible for the configured SCM provider/,
       404,
     ],
     [

@@ -345,7 +345,7 @@ export async function resolveSkillImportRepository(
   }
   if (!access) {
     throw new SkillImportError(
-      `${label} is not accessible to this installation. Grant the app access to the repository and try again.`,
+      `${label} is not accessible for the configured SCM provider. Check the repository name and the provider's access, then try again.`,
       404
     );
   }

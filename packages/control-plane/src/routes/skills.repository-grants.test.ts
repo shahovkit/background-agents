@@ -322,7 +322,7 @@ describe("skill repository-bearing writes", () => {
     expect(response.status).toBe(404);
     await expect(response.json()).resolves.toEqual({
       error:
-        "acme/repo is not accessible to this installation. Grant the app access to the repository and try again.",
+        "acme/repo is not accessible for the configured SCM provider. Check the repository name and the provider's access, then try again.",
     });
     expect(mocks.readBlob).not.toHaveBeenCalled();
   });
